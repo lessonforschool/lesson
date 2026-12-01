@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1424,6 +1423,115 @@
     .cloud-sync-pill.show { display: flex; }
     .cloud-sync-pill button { color: var(--accent); font-size: 10px; font-weight: 700; }
     @media (max-width: 520px) { .cloud-auth-card { padding: 21px; } .cloud-sync-pill { left: 9px; bottom: 9px; } }
+
+    /* ===== لایه طراحی لوکس ===== */
+    :root {
+      --bg:#f6f2ea; --card:#fffdf8; --surface:#f1ece2; --surface-2:#ebe4f2;
+      --ink:#1e1a2c; --muted:#7b7689; --line:rgba(46,36,70,.09);
+      --accent:#4b3a97; --accent-dark:#392a7a; --accent-soft:#ebe7f6;
+      --gold:#b48a3c; --gold-soft:#f3e9d2;
+      --rose:#b9798a; --green:#4f8a6f; --amber:#b88a3e; --red:#bb5d68;
+      --shadow:0 24px 60px rgba(40,28,78,.11); --shadow-soft:0 8px 28px rgba(40,28,78,.06);
+      --radius:22px;
+    }
+    [data-theme="dark"] {
+      --bg:#0f0e17; --card:#181623; --surface:#211e2f; --surface-2:#2a263b;
+      --ink:#f3eff9; --muted:#a29db3; --line:rgba(255,255,255,.08);
+      --accent:#b7a4ff; --accent-dark:#9d88f0; --accent-soft:#2b2547;
+      --gold:#d8b46a; --gold-soft:#322a1b;
+      --rose:#d899a8; --green:#79b395; --amber:#ddb06e; --red:#e08b94;
+      --shadow:0 24px 60px rgba(0,0,0,.4); --shadow-soft:0 8px 28px rgba(0,0,0,.28);
+    }
+    body {
+      font-size:15px;
+      background:
+        radial-gradient(ellipse at 92% -8%, rgba(120,92,214,.14), transparent 36rem),
+        radial-gradient(ellipse at 0% 100%, rgba(184,138,60,.09), transparent 32rem),
+        var(--bg);
+    }
+    ::-webkit-scrollbar { width:9px; height:9px; }
+    ::-webkit-scrollbar-thumb { background:color-mix(in srgb,var(--muted) 35%,transparent); border-radius:9px; border:2px solid transparent; background-clip:content-box; }
+    .brand-mark, .cloud-auth-brand-mark { background:linear-gradient(145deg,#5a47b8,#2f2268); box-shadow:0 10px 24px rgba(58,40,130,.32), inset 0 0 0 1px rgba(255,255,255,.18); }
+    .brand-name { font-size:23px; }
+    .avatar { background:linear-gradient(145deg,#d2ae62,#a9708a); }
+    .nav-btn { font-size:13px; padding:11px 13px; border-radius:14px; }
+    .nav-btn.active { color:var(--accent-dark); background:var(--accent-soft); box-shadow:inset -3px 0 0 var(--gold); }
+    [data-theme="dark"] .nav-btn.active { color:#e0d6ff; }
+    .nav-caption { font-size:11px; letter-spacing:.6px; }
+    .profile-name { font-size:13px; } .profile-caption { font-size:11px; }
+    .sidebar-tip { background:linear-gradient(145deg,var(--gold-soft),var(--accent-soft)); color:var(--ink); }
+    .sidebar-tip strong { font-size:13px; } .sidebar-tip p { font-size:11.5px; }
+    .topbar-title h1 { font-size:21px; font-weight:800; } .topbar-date { font-size:12px; }
+    .page-heading h2 { font-size:27px; font-weight:800; } .page-heading p { font-size:13px; }
+    .btn { font-size:13px; min-height:43px; border-radius:14px; }
+    .btn-small { font-size:12px; min-height:34px; }
+    .btn-primary { background:linear-gradient(135deg,#5a47b8,#3a2a80); box-shadow:0 10px 22px rgba(58,40,130,.25); }
+    [data-theme="dark"] .btn-primary { background:linear-gradient(135deg,#7a64e0,#523fb4); }
+    .task-title { font-size:13.5px; } .task-page-list .task-title { font-size:14.5px; }
+    .task-meta, .task-page-list .task-meta { font-size:11.5px; }
+    .badge { font-size:11px; padding:4px 10px; }
+    .panel-title { font-size:16px; } .panel-subtitle { font-size:12px; } .text-link { font-size:12px; }
+    .field label { font-size:12px; }
+    .field input, .field select, .field textarea { font-size:14px; border-radius:13px; }
+    .filter-select, .task-date-filter, .task-date-filter input, .date-input-wrap input { font-size:12px; }
+    .metric-head { font-size:12px; } .metric-foot { font-size:11px; } .metric-value { font-size:28px; }
+    .empty-state strong { font-size:14px; } .empty-state p { font-size:12px; }
+    .agenda-text strong, .exam-mini-info strong { font-size:12px; } .agenda-text small, .exam-mini-info small, .agenda-time { font-size:11px; }
+    .course-name h3, .exam-main h3, .goal-head h3, .note-card h3 { font-size:15px; }
+    .course-note, .note-body, .exam-main p, .goal-head small { font-size:12px; }
+    .settings-card h3 { font-size:15px; } .settings-card > p, .settings-note { font-size:12px; }
+    .week-event strong { font-size:11px; } .week-event small, .week-day-head small { font-size:10px; }
+    .week-day-head strong { font-size:12px; }
+    .activity-main strong { font-size:12.5px; } .activity-main small, .activity-time, .timeline-hour { font-size:11px; }
+    .toast { font-size:12.5px; }
+    .welcome-card { background:linear-gradient(120deg,#2a2058 0%,#43337c 55%,#6a4a88 100%); color:#fff; border:0; box-shadow:0 26px 54px rgba(42,32,88,.28); }
+    [data-theme="dark"] .welcome-card { background:linear-gradient(120deg,#231c48,#38296b 60%,#52386f); }
+    .welcome-card::before { background:rgba(255,255,255,.07); }
+    .welcome-card::after { background:rgba(216,180,106,.18); }
+    .welcome-card p { opacity:.82; font-size:13px; }
+    .welcome-kicker { font-size:12px; color:#e6cf9a; opacity:1; }
+    .welcome-card h2 { font-size:clamp(24px,2.6vw,33px); }
+    .welcome-actions .btn-primary { background:linear-gradient(135deg,#dcbb74,#b08a3e); color:#2a1f0a; box-shadow:0 10px 24px rgba(176,138,62,.35); }
+    .welcome-actions .btn-secondary { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.22); }
+    .art-orb { background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05)); color:#e6cf9a; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 15px 36px rgba(0,0,0,.25); }
+    .quote-card { background:linear-gradient(110deg,var(--gold-soft),var(--accent-soft)); border-color:rgba(180,138,60,.2); }
+    .quote-card p { font-size:14px; }
+    .quote-mark { color:var(--gold); background:rgba(180,138,60,.14); }
+    .bar-fill { background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,white),var(--accent)); }
+    .bar-col.today .bar-fill { background:linear-gradient(180deg,#e6cb91,var(--gold)); }
+    .progress-fill { background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,white),var(--accent)); }
+    .modal { border-radius:28px; padding:26px; }
+    .modal-head h2 { font-size:19px; } .modal-head p { font-size:12px; }
+    .confirm-text { font-size:14px; line-height:2.1; margin:0 0 4px; }
+
+    /* ورود */
+    .cloud-auth-gate { background:radial-gradient(circle at 15% 8%,rgba(120,90,220,.38),transparent 42%), radial-gradient(circle at 88% 92%,rgba(190,150,70,.28),transparent 42%), #120f1f; backdrop-filter:none; }
+    .cloud-auth-card { width:min(430px,100%); padding:34px 30px 28px; border-radius:30px; border:1px solid rgba(255,255,255,.12); box-shadow:0 40px 100px rgba(0,0,0,.5); max-height:96vh; overflow:auto; }
+    .cloud-auth-brand strong { font-size:19px; }
+    .cloud-auth-brand span { display:block; font-size:12px; color:var(--muted); }
+    .cloud-auth-card h2 { font-size:23px; font-weight:800; }
+    .cloud-auth-field input { min-height:48px; border-radius:14px; font-size:15px; background:var(--surface); transition:border .18s, box-shadow .18s; }
+    .cloud-auth-field input:focus { outline:0; border-color:var(--accent); box-shadow:0 0 0 4px rgba(120,92,214,.14); }
+    .pw-wrap { position:relative; }
+    .pw-wrap input { padding-left:70px; }
+    .pw-toggle { position:absolute; left:10px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:var(--accent); font-size:12px; font-weight:700; cursor:pointer; }
+    .cloud-auth-submit { border:0; min-height:50px; font-size:15px; cursor:pointer; background:linear-gradient(135deg,#5a47b8,#352677); box-shadow:0 14px 28px rgba(58,40,130,.3); transition:transform .18s; }
+    .cloud-auth-submit:hover { transform:translateY(-2px); }
+    .cloud-auth-submit:disabled { opacity:.6; cursor:wait; }
+    .cloud-auth-switch { border:0; background:transparent; cursor:pointer; }
+    .saved-accounts { display:grid; gap:7px; margin-bottom:6px; }
+    .saved-accounts:empty { display:none; }
+    .saved-caption { color:var(--muted); font-size:11px; }
+    .saved-account { display:flex; align-items:center; gap:10px; width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); cursor:pointer; text-align:right; font-size:13px; direction:ltr; transition:.18s; }
+    .saved-account:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .saved-account .avatar { width:30px; height:30px; border-radius:10px; font-size:13px; }
+    .cloud-splash { display:none; flex-direction:column; align-items:center; gap:14px; color:#fff; font-size:22px; }
+    .cloud-auth-gate.checking .cloud-splash { display:flex; }
+    .cloud-auth-gate.checking .cloud-auth-card { display:none; }
+    .spinner { width:34px; height:34px; border-radius:50%; border:3px solid rgba(255,255,255,.2); border-top-color:#dcbb74; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .cloud-sync-pill { border-radius:999px; font-size:11.5px; padding:8px 14px; backdrop-filter:blur(14px); border:1px solid var(--line); background:color-mix(in srgb,var(--card) 90%,transparent); }
+    .cloud-sync-pill button { border:0; background:transparent; cursor:pointer; }
   </style>
 </head>
 
@@ -1519,14 +1627,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 
 
-  <div class="cloud-auth-gate show" id="cloudAuthGate" role="dialog" aria-modal="true" aria-labelledby="cloudAuthTitle">
+  <div class="cloud-auth-gate show checking" id="cloudAuthGate" role="dialog" aria-modal="true" aria-labelledby="cloudAuthTitle">
+    <div class="cloud-splash"><div class="spinner"></div><strong>رَسا</strong></div>
     <div class="cloud-auth-card">
-      <div class="cloud-auth-brand"><div class="cloud-auth-brand-mark">ر</div><div><strong>رَسا</strong><div style="font-size:11px;color:var(--muted)">همگام‌سازی امن بین دستگاه‌ها</div></div></div>
+      <div class="cloud-auth-brand"><div class="cloud-auth-brand-mark">ر</div><div><strong>رَسا</strong><span>برنامه‌ریز درسی شخصی</span></div></div>
       <h2 id="cloudAuthTitle">ورود به فضای شخصی</h2>
-      <p id="cloudAuthDescription">برای دیدن یک برنامه واحد در گوشی و کامپیوتر، با یک حساب مشترک وارد شو. همین حساب را روی هر دو دستگاه استفاده کن.</p>
-      <form id="cloudAuthForm">
-        <div class="cloud-auth-field"><label for="cloudEmail">ایمیل</label><input id="cloudEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
-        <div class="cloud-auth-field"><label for="cloudPassword">رمز عبور</label><input id="cloudPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ نویسه"></div>
+      <p id="cloudAuthDescription">برای دیدن یک برنامه واحد در گوشی و کامپیوتر، با یک حساب مشترک وارد شو.</p>
+      <div class="saved-accounts" id="cloudSavedEmails"></div>
+      <form id="cloudAuthForm" autocomplete="on">
+        <div class="cloud-auth-field"><label for="cloudEmail">ایمیل</label><input id="cloudEmail" name="email" type="email" autocomplete="username" inputmode="email" required placeholder="name@example.com"></div>
+        <div class="cloud-auth-field"><label for="cloudPassword">رمز عبور</label><div class="pw-wrap"><input id="cloudPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ نویسه"><button type="button" class="pw-toggle" id="pwToggle">نمایش</button></div></div>
         <button class="cloud-auth-submit" id="cloudAuthSubmit" type="submit">ورود و همگام‌سازی</button>
       </form>
       <button class="cloud-auth-switch" id="cloudAuthSwitch" type="button" data-auth-mode="signup">حساب نداری؟ ساخت حساب جدید</button>
@@ -1889,10 +1999,10 @@
           return data;
         }
 
-        return sampleData();
+        return emptyData();
       } catch (error) {
         console.warn("Could not read saved data", error);
-        return sampleData();
+        return emptyData();
       }
     }
 
@@ -1912,10 +2022,13 @@
       sort: "due"
     };
 
-    function save() {
+    function storageKey() { return cloudUser ? `${DB_KEY}:${cloudUser.id}` : DB_KEY; }
+
+    function save(touch = true) {
       try {
-        localStorage.setItem(DB_KEY, JSON.stringify(db));
-        if (typeof queueCloudSave === "function") queueCloudSave();
+        if (touch) db._updatedAt = Date.now();
+        localStorage.setItem(storageKey(), JSON.stringify(db));
+        if (touch && typeof queueCloudSave === "function") queueCloudSave();
       } catch (error) {
         console.warn("Could not save data", error);
         toast("ذخیره‌سازی مرورگر در دسترس نیست.", "error");
@@ -3178,6 +3291,12 @@
 
         <div class="settings-grid">
           <section class="panel settings-card">
+            <h3>${icon("settings", 17)} حساب کاربری</h3>
+            <p dir="ltr" style="text-align:right">${esc(cloudUser?.email || "")}</p>
+            <div class="settings-actions"><button class="btn btn-danger" data-action="logout">خروج از حساب</button></div>
+            <div class="settings-note">اطلاعاتت به حساب‌ات متصل است و بین دستگاه‌ها همگام می‌شود. تا وقتی خروج نزنی، دوباره رمز نمی‌خواهد.</div>
+          </section>
+          <section class="panel settings-card">
             <h3>${icon("note", 17)} پروفایل شخصی</h3>
             <p>نامی که در داشبورد و خوشامدگویی نمایش داده می‌شود.</p>
 
@@ -3216,7 +3335,7 @@
               <button class="btn btn-secondary" data-action="clear-samples">پاک‌کردن داده‌های نمونه</button>
               <button class="btn btn-danger" data-action="reset-data">${icon("trash", 14)} پاک‌کردن همه‌ی اطلاعات</button>
             </div>
-            <div class="settings-note">اطلاعات این نسخه روی دستگاه و مرورگر فعلی ذخیره می‌شود و به حساب کاربری یا فضای ابری متصل نیست. برای جابه‌جایی بین دستگاه‌ها از فایل پشتیبان استفاده کن.</div>
+            <div class="settings-note">پاک‌کردن اطلاعات روی همه‌ی دستگاه‌های متصل به حساب‌ات اعمال می‌شود.</div>
           </section>
         </div>
       `;
@@ -3754,8 +3873,18 @@
       toast(formType === "profile" ? "نام نمایشی ذخیره شد." : "تغییرات ذخیره شد.");
     }
 
+    let confirmCallback = null;
+
+    function askConfirm(message, onYes, label = "حذف") {
+      confirmCallback = onYes;
+      openModal("مطمئنی؟", "", `<p class="confirm-text">${esc(message)}</p><div class="form-actions"><button class="btn btn-secondary" type="button" data-action="close-modal">انصراف</button><button class="btn btn-danger" type="button" data-action="confirm-yes">${esc(label)}</button></div>`);
+    }
+
     function deleteById(collection, id, label) {
-      if (!confirm(`«${label}» حذف شود؟`)) return;
+      askConfirm(`«${label}» حذف شود؟`, () => performDelete(collection, id));
+    }
+
+    function performDelete(collection, id) {
 
       db[collection] = db[collection].filter(item => item.id !== id);
 
@@ -3843,9 +3972,10 @@
     }
 
     function clearSamples() {
-      if (!confirm("داده‌های نمونه از برنامه پاک شوند؟ اطلاعاتی که خودت اضافه کرده‌ای باقی می‌مانند.")) {
-        return;
-      }
+      askConfirm("داده‌های نمونه از برنامه پاک شوند؟ اطلاعاتی که خودت اضافه کرده‌ای باقی می‌مانند.", doClearSamples, "تأیید و پاک‌کردن");
+    }
+
+    function doClearSamples() {
 
       for (const key of ["courses", "tasks", "exams", "activities", "goals", "notes", "events", "sessions"]) {
         db[key] = db[key].filter(item => !item.isSample);
@@ -3857,9 +3987,10 @@
     }
 
     function resetData() {
-      if (!confirm("همه‌ی اطلاعات ذخیره‌شده پاک شوند؟ این کار قابل بازگشت نیست.")) {
-        return;
-      }
+      askConfirm("همه‌ی اطلاعات ذخیره‌شده پاک شوند؟ این کار قابل بازگشت نیست.", doResetData, "تأیید و پاک‌کردن");
+    }
+
+    function doResetData() {
 
       db = emptyData();
       save();
@@ -3998,6 +4129,18 @@
       switch (action) {
         case "close-modal":
           closeModal();
+          break;
+
+        case "confirm-yes": {
+          const callback = confirmCallback;
+          confirmCallback = null;
+          closeModal();
+          if (callback) callback();
+          break;
+        }
+
+        case "logout":
+          cloudSignOut();
           break;
 
         case "close-menu":
@@ -4516,20 +4659,25 @@
       }
     });
 
-    // اتصال ابری: هر دو دستگاه باید با یک حساب یکسان وارد شوند.
+    // ===== اتصال ابری =====
     const SUPABASE_URL = "https://ppvzgeuaqihmypkgmgjz.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0e8o7MdAYffP-FCG1kGwmQ_S6DsobFd";
     const cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
+    const SAVED_EMAILS_KEY = "rasa-saved-emails";
     let cloudUser = null;
     let cloudReady = false;
     let cloudSaveTimer = null;
     let cloudChannel = null;
     let cloudSyncPromise = null;
-    let cloudApplyingRemote = false;
+    let cloudWriting = false;
+    let cloudDirty = false;
     let lastCloudSnapshot = "";
     let authMode = "signin";
+    let skipCredentialPicker = false;
+
+    const gateEl = () => $("#cloudAuthGate");
 
     function cloudMessage(message, type = "") {
       const node = $("#cloudAuthMessage");
@@ -4552,49 +4700,92 @@
         : "برای دیدن یک برنامه واحد در گوشی و کامپیوتر، با یک حساب مشترک وارد شو.";
       $("#cloudAuthSubmit").textContent = signup ? "ساخت حساب و ادامه" : "ورود و همگام‌سازی";
       $("#cloudAuthSwitch").textContent = signup ? "حساب داری؟ ورود" : "حساب نداری؟ ساخت حساب جدید";
+      $("#cloudAuthSwitch").dataset.authMode = signup ? "signin" : "signup";
       $("#cloudPassword").setAttribute("autocomplete", signup ? "new-password" : "current-password");
       cloudMessage("");
     }
 
-    function mergeFirstSync(remoteData, localData) {
-      const remote = normalizeData(remoteData);
-      const local = normalizeData(localData);
-      const merged = { ...remote };
-      for (const key of ["courses", "tasks", "exams", "activities", "goals", "notes", "events", "sessions"]) {
-        const byId = new Map(remote[key].map(item => [String(item.id), item]));
-        for (const item of local[key]) {
-          const id = String(item.id);
-          if (!byId.has(id)) byId.set(id, item);
-        }
-        merged[key] = [...byId.values()];
-      }
-      merged.settings = { ...local.settings, ...remote.settings };
-      merged.timer = remote.timer || local.timer;
-      return normalizeData(merged);
+    function showAuthGate() {
+      gateEl().classList.remove("checking");
+      gateEl().classList.add("show");
+      setAuthMode("signin");
+      renderSavedEmails();
     }
 
+    function savedEmails() {
+      try {
+        const list = JSON.parse(localStorage.getItem(SAVED_EMAILS_KEY) || "[]");
+        return Array.isArray(list) ? list.filter(item => typeof item === "string") : [];
+      } catch (_) { return []; }
+    }
+
+    function rememberEmail(email) {
+      if (!email) return;
+      const list = [email, ...savedEmails().filter(item => item !== email)].slice(0, 4);
+      try { localStorage.setItem(SAVED_EMAILS_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+
+    function renderSavedEmails() {
+      const box = $("#cloudSavedEmails");
+      if (!box) return;
+      const list = savedEmails();
+      box.innerHTML = list.length
+        ? `<div class="saved-caption">حساب‌های قبلی این دستگاه؛ یکی را انتخاب کن</div>` +
+          list.map(email => `<button type="button" class="saved-account" data-saved-email="${esc(email)}"><span class="avatar">${esc([...email][0].toUpperCase())}</span><span>${esc(email)}</span></button>`).join("")
+        : "";
+    }
+
+    async function storeCredential(email, password) {
+      try {
+        if (window.PasswordCredential && navigator.credentials) {
+          await navigator.credentials.store(new PasswordCredential({ id: email, password, name: email }));
+        }
+      } catch (_) {}
+    }
+
+    async function tryCredentialPicker() {
+      if (skipCredentialPicker || !window.PasswordCredential || !navigator.credentials) return;
+      try {
+        const cred = await navigator.credentials.get({ password: true, mediation: "optional" });
+        if (cred && cred.type === "password" && !cloudUser) {
+          $("#cloudEmail").value = cred.id;
+          $("#cloudPassword").value = cred.password;
+          setAuthMode("signin");
+          $("#cloudAuthForm").requestSubmit();
+        }
+      } catch (_) {}
+    }
+
+    // نسخه‌ی جدیدتر برنده است؛ هیچ‌وقت دو نسخه با هم ادغام نمی‌شوند تا موارد حذف‌شده برنگردند.
     async function writeCloudData() {
-      if (!cloudReady || !cloudUser || cloudApplyingRemote) return;
-      const payload = {
-        user_id: cloudUser.id,
-        data: db,
-        updated_at: new Date().toISOString()
-      };
-      const { error } = await cloudClient.from("study_data").upsert(payload, { onConflict: "user_id" });
-      if (error) {
+      if (!cloudReady || !cloudUser) return;
+      if (cloudWriting) { cloudDirty = true; return; }
+      cloudWriting = true;
+      try {
+        do {
+          cloudDirty = false;
+          const snapshot = JSON.stringify(db);
+          const { error } = await cloudClient.from("study_data").upsert(
+            { user_id: cloudUser.id, data: JSON.parse(snapshot), updated_at: new Date().toISOString() },
+            { onConflict: "user_id" }
+          );
+          if (error) throw error;
+          lastCloudSnapshot = snapshot;
+        } while (cloudDirty);
+        cloudStatus("همگام‌سازی فعال است");
+      } catch (error) {
         console.error("Cloud save failed:", error);
         cloudStatus("خطا در ذخیره ابری؛ اینترنت را بررسی کن");
-        throw error;
+      } finally {
+        cloudWriting = false;
       }
-      lastCloudSnapshot = JSON.stringify(db);
-      cloudStatus("همگام‌سازی فعال است");
     }
 
     function queueCloudSave() {
-      if (!cloudReady || cloudApplyingRemote) return;
+      if (!cloudReady) return;
       if (JSON.stringify(db) === lastCloudSnapshot) return;
       clearTimeout(cloudSaveTimer);
-      cloudSaveTimer = setTimeout(() => writeCloudData().catch(error => console.error(error)), 650);
+      cloudSaveTimer = setTimeout(() => writeCloudData(), 500);
     }
 
     function subscribeCloudChanges() {
@@ -4604,15 +4795,13 @@
         .on("postgres_changes", {
           event: "*", schema: "public", table: "study_data", filter: `user_id=eq.${cloudUser.id}`
         }, payload => {
-          if (!cloudReady || !payload.new?.data) return;
-          const incoming = JSON.stringify(payload.new.data);
-          if (incoming === JSON.stringify(db)) return;
-          cloudApplyingRemote = true;
-          db = normalizeData(payload.new.data);
-          try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (_) {}
-          cloudApplyingRemote = false;
-          lastCloudSnapshot = incoming;
-          render();
+          const incoming = payload.new?.data;
+          if (!cloudReady || !incoming) return;
+          if ((Number(incoming._updatedAt) || 0) <= (Number(db._updatedAt) || 0)) return;
+          db = normalizeData(incoming);
+          try { localStorage.setItem(storageKey(), JSON.stringify(db)); } catch (_) {}
+          lastCloudSnapshot = JSON.stringify(db);
+          if (!$("#modalRoot").firstChild) render();
           cloudStatus("تغییرات دستگاه دیگر دریافت شد");
         })
         .subscribe(status => {
@@ -4624,11 +4813,12 @@
       if (cloudSyncPromise) return cloudSyncPromise;
       cloudSyncPromise = (async () => {
         cloudUser = user;
-        cloudMessage("در حال دریافت اطلاعات برنامه... ");
+        cloudMessage("در حال دریافت اطلاعات برنامه...");
         cloudStatus("در حال همگام‌سازی...");
-        let localData = db;
+
+        let localData = null;
         try {
-          const raw = localStorage.getItem(DB_KEY);
+          const raw = localStorage.getItem(storageKey()) || localStorage.getItem(DB_KEY);
           if (raw) localData = normalizeData(JSON.parse(raw));
         } catch (_) {}
 
@@ -4636,34 +4826,64 @@
           .from("study_data").select("data, updated_at").eq("user_id", user.id).maybeSingle();
         if (error) throw error;
 
-        if (remoteRow?.data) {
-          db = mergeFirstSync(remoteRow.data, localData);
-          localStorage.setItem(DB_KEY, JSON.stringify(db));
-          cloudReady = true;
-          await writeCloudData();
+        const remoteData = remoteRow?.data ? normalizeData(remoteRow.data) : null;
+        let chosen;
+        let push = false;
+
+        if (remoteData && localData) {
+          const localNewer = (Number(localData._updatedAt) || 0) > (Number(remoteData._updatedAt) || 0);
+          chosen = localNewer ? localData : remoteData;
+          push = localNewer;
+        } else if (remoteData) {
+          chosen = remoteData;
         } else {
-          db = normalizeData(localData);
-          const { error: insertError } = await cloudClient.from("study_data").insert({
-            user_id: user.id, data: db, updated_at: new Date().toISOString()
-          });
-          if (insertError) throw insertError;
+          chosen = localData || emptyData();
+          push = true;
         }
 
+        db = chosen;
+        if (push && !db._updatedAt) db._updatedAt = Date.now();
+        try { localStorage.setItem(storageKey(), JSON.stringify(db)); } catch (_) {}
+
         cloudReady = true;
-        lastCloudSnapshot = JSON.stringify(db);
-        $("#cloudAuthGate").classList.remove("show");
+        lastCloudSnapshot = push ? "" : JSON.stringify(db);
+        if (push) await writeCloudData();
+
+        rememberEmail(user.email);
+        gateEl().classList.remove("show", "checking");
         $("#cloudSyncPill").classList.add("show");
         render();
         cloudStatus("همگام‌سازی زنده فعال است");
         subscribeCloudChanges();
       })().catch(error => {
         console.error("Cloud sync failed:", error);
+        cloudReady = false;
+        showAuthGate();
         cloudMessage("اتصال یا همگام‌سازی انجام نشد: " + (error.message || "خطای ناشناخته"), "error");
         cloudStatus("اتصال ابری ناموفق بود");
-        cloudReady = false;
-        $("#cloudAuthGate").classList.add("show");
       }).finally(() => { cloudSyncPromise = null; });
       return cloudSyncPromise;
+    }
+
+    async function cloudSignOut() {
+      clearTimeout(cloudSaveTimer);
+      try { if (cloudReady && JSON.stringify(db) !== lastCloudSnapshot) await writeCloudData(); } catch (_) {}
+      cloudReady = false;
+      try { if (cloudChannel) await cloudClient.removeChannel(cloudChannel); } catch (_) {}
+      cloudChannel = null;
+      try { await cloudClient.auth.signOut({ scope: "local" }); } catch (_) {}
+      try { if (navigator.credentials?.preventSilentAccess) await navigator.credentials.preventSilentAccess(); } catch (_) {}
+      cloudUser = null;
+      skipCredentialPicker = true;
+      db = emptyData();
+      closeModal();
+      currentPage = "dashboard";
+      render();
+      $("#cloudEmail").value = "";
+      $("#cloudPassword").value = "";
+      $("#cloudSyncPill").classList.remove("show");
+      showAuthGate();
+      cloudMessage("از حساب خارج شدی. برای ادامه، دوباره ایمیل و رمز را وارد کن.");
     }
 
     document.addEventListener("submit", async event => {
@@ -4684,11 +4904,13 @@
           if (!data.session) {
             cloudMessage("حساب ساخته شد. اگر ایمیل تأیید دریافت کردی، آن را باز کن و سپس با همین ایمیل و رمز وارد شو.", "success");
           } else {
+            await storeCredential(email, password);
             await finishCloudLogin(data.user);
           }
         } else {
           const { data, error } = await cloudClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
+          await storeCredential(email, password);
           await finishCloudLogin(data.user);
         }
       } catch (error) {
@@ -4698,28 +4920,34 @@
       }
     });
 
-    document.addEventListener("click", async event => {
+    document.addEventListener("click", event => {
       const modeButton = event.target.closest("[data-auth-mode]");
       if (modeButton) setAuthMode(modeButton.dataset.authMode);
-      if (event.target.closest("#cloudLogout")) {
-        cloudReady = false;
-        cloudUser = null;
-        if (cloudChannel) await cloudClient.removeChannel(cloudChannel);
-        await cloudClient.auth.signOut();
-        $("#cloudAuthGate").classList.add("show");
-        $("#cloudSyncPill").classList.remove("show");
-        cloudMessage("برای ادامه، دوباره وارد حساب شو.");
+
+      const saved = event.target.closest("[data-saved-email]");
+      if (saved) {
+        $("#cloudEmail").value = saved.dataset.savedEmail;
+        $("#cloudPassword").focus();
       }
+
+      if (event.target.closest("#pwToggle")) {
+        const input = $("#cloudPassword");
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        $("#pwToggle").textContent = show ? "پنهان" : "نمایش";
+      }
+
+      if (event.target.closest("#cloudLogout")) cloudSignOut();
     });
 
     cloudClient.auth.onAuthStateChange((event, session) => {
       if (session?.user && !cloudReady) {
         setTimeout(() => finishCloudLogin(session.user), 0);
-      } else if (!session?.user && event === "SIGNED_OUT") {
+      } else if (!session?.user && event === "SIGNED_OUT" && cloudUser) {
         cloudReady = false;
         cloudUser = null;
-        $("#cloudAuthGate").classList.add("show");
         $("#cloudSyncPill").classList.remove("show");
+        showAuthGate();
       }
     });
 
@@ -4727,14 +4955,15 @@
       try {
         const { data, error } = await cloudClient.auth.getSession();
         if (error) throw error;
-        if (data.session?.user) await finishCloudLogin(data.session.user);
-        else {
-          $("#cloudAuthGate").classList.add("show");
-          setAuthMode("signin");
+        if (data.session?.user) {
+          await finishCloudLogin(data.session.user);
+        } else {
+          showAuthGate();
+          tryCredentialPicker();
         }
       } catch (error) {
+        showAuthGate();
         cloudMessage("اتصال به سرویس ابری برقرار نشد. اینترنت را بررسی و دوباره تلاش کن.", "error");
-        $("#cloudAuthGate").classList.add("show");
       }
     })();
 
@@ -4758,7 +4987,6 @@
       }
     }, 1000);
 
-    setInterval(save, 30000);
   </script>
 </body>
 </html>
