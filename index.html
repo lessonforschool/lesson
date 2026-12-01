@@ -3048,7 +3048,7 @@
             </div>
             <div class="exam-main">
               <h3>${esc(courseName(exam.courseId))}</h3>
-              <p>${esc(fmtDate(exam.date, { weekday: "long", day: "numeric", month: "long" }))} · ساعت ${fmtTime(exam.time)}</p>
+              <p>${esc(fmtDate(exam.date, { weekday: "long", day: "numeric", month: "long" }))}</p>
             </div>
             <div class="exam-card-actions">
               <button class="small-icon-btn" data-action="toggle-exam" data-id="${esc(exam.id)}" title="${exam.done ? "بازگرداندن" : "علامت‌گذاری به‌عنوان برگزارشده"}">${icon("check", 15)}</button>
@@ -3063,11 +3063,6 @@
             <div class="exam-detail" style="grid-column:1/-1">نکته‌ها<strong>${esc(exam.notes || "یادداشتی ثبت نشده")}</strong></div>
           </div>
 
-          <div class="prep-row">
-            <span>میزان آمادگی</span>
-            <input type="range" min="0" max="100" value="${Math.max(0, Math.min(100, Number(exam.prep) || 0))}" data-exam-prep="${esc(exam.id)}" aria-label="میزان آمادگی برای امتحان">
-            <strong id="exam-prep-${esc(exam.id)}">${new Intl.NumberFormat("fa-IR").format(Number(exam.prep) || 0)}٪</strong>
-          </div>
         </article>
       `;
     }
@@ -3081,7 +3076,7 @@
         <div class="page-heading">
           <div>
             <h2>امتحانات پیش رو</h2>
-            <p>برای هر امتحان، زمان و میزان آمادگی‌ات را یک‌جا ببین.</p>
+            <p>برای هر امتحان، تاریخ و محدوده‌اش را یک‌جا ببین.</p>
           </div>
           <div class="heading-actions">
             <button class="btn btn-primary" data-action="add-exam">${icon("plus", 15)} ثبت امتحان</button>
@@ -3874,7 +3869,7 @@
         items.push({
           kind: "exam",
           title: `امتحان ${courseName(item.courseId)}`,
-          detail: `${fmtTime(item.time)} · ${item.chapters || "محدوده مشخص نشده"}`,
+          detail: `${item.chapters || "محدوده مشخص نشده"}`,
           color: courseColor(item.courseId),
           id: item.id
         });
@@ -4214,10 +4209,10 @@
           <div class="form-grid">
             <div class="field">
               <label>درس امتحان</label>
-              <select name="courseId" required>
-                <option value="">انتخاب درس</option>
-                ${db.courses.map(course => `<option value="${esc(course.id)}" ${exam?.courseId === course.id ? "selected" : ""}>${esc(course.name)}</option>`).join("")}
-              </select>
+              <input name="courseName" list="examCourseList" maxlength="60" autocomplete="off" required placeholder="اسم درس را بنویس یا از لیست انتخاب کن" value="${esc(exam ? (getCourse(exam.courseId)?.name || "") : "")}">
+              <datalist id="examCourseList">
+                ${db.courses.map(course => `<option value="${esc(course.name)}"></option>`).join("")}
+              </datalist>
             </div>
 
             <div class="field">
@@ -4225,15 +4220,7 @@
               <input name="date" type="text" data-jdate readonly inputmode="none" dir="ltr" placeholder="انتخاب از تقویم" value="${esc(toJalaliInput(exam?.date || shiftDate(todayISO(), 1)))}" required>
             </div>
 
-            <div class="field">
-              <label>ساعت امتحان</label>
-              <input name="time" type="time" value="${esc(exam?.time || "09:00")}">
-            </div>
 
-            <div class="field">
-              <label>میزان آمادگی (${new Intl.NumberFormat("fa-IR").format(Number(exam?.prep) || 0)}٪)</label>
-              <input name="prep" type="range" min="0" max="100" value="${Math.max(0, Math.min(100, Number(exam?.prep) || 0))}" oninput="this.previousElementSibling.textContent='میزان آمادگی ('+new Intl.NumberFormat('fa-IR').format(this.value)+'٪)'">
-            </div>
 
             <div class="field full">
               <label>محدوده‌ی صفحات یا فصل‌ها</label>
@@ -4538,19 +4525,32 @@
 
         upsert("tasks", item);
       } else if (formType === "exam") {
-        if (!values.courseId) {
-          toast("ابتدا یک درس برای امتحان انتخاب کن.", "error");
+        const typedName = safeText(values.courseName).trim();
+        if (!typedName) {
+          toast("اسم درس امتحان را بنویس.", "error");
           return;
+        }
+
+        let course = db.courses.find(c => c.name.trim().toLocaleLowerCase("fa") === typedName.toLocaleLowerCase("fa"));
+        if (!course) {
+          const colors = ["#76a38b", "#9175d7", "#cf8798", "#c69c54", "#6f9ab6", "#b98bc7"];
+          course = {
+            id: uid(),
+            name: typedName,
+            color: colors[db.courses.length % colors.length],
+            difficulty: "medium",
+            note: "",
+            isSample: false
+          };
+          db.courses.push(course);
         }
 
         item = {
           id: oldId || uid(),
-          courseId: values.courseId,
+          courseId: course.id,
           date: values.date,
-          time: values.time || "",
           chapters: safeText(values.chapters),
           notes: safeText(values.notes),
-          prep: Math.max(0, Math.min(100, Number(values.prep) || 0)),
           done: old?.done || false,
           isSample: keepSample
         };
