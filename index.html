@@ -1532,6 +1532,41 @@
     @keyframes spin { to { transform:rotate(360deg); } }
     .cloud-sync-pill { border-radius:999px; font-size:11.5px; padding:8px 14px; backdrop-filter:blur(14px); border:1px solid var(--line); background:color-mix(in srgb,var(--card) 90%,transparent); }
     .cloud-sync-pill button { border:0; background:transparent; cursor:pointer; }
+
+    /* ===== جدول برنامه (شبیه اکسل) ===== */
+    .sheet-wrap { overflow:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); box-shadow:var(--shadow-soft); }
+    table.sheet { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+    .sheet th, .sheet td { border-bottom:1px solid var(--line); border-left:1px solid var(--line); padding:0; vertical-align:middle; }
+    .sheet tr > :last-child { border-left:0; }
+    .sheet thead th { position:sticky; top:0; z-index:3; background:var(--surface); color:var(--muted); font-size:12px; font-weight:700; padding:11px 10px; text-align:center; }
+    .sheet tbody tr:last-child > * { border-bottom:0; }
+    .sheet tbody tr:hover td { background:color-mix(in srgb,var(--accent-soft) 45%,transparent); }
+    .sheet input, .sheet select { width:100%; border:0; background:transparent; color:var(--ink); font:inherit; font-size:13px; padding:12px 10px; outline:0; border-radius:0; min-height:46px; }
+    .sheet input:focus, .sheet select:focus { background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); position:relative; z-index:1; }
+    .sheet input[type="time"] { direction:ltr; text-align:center; min-width:104px; }
+    .sheet select { cursor:pointer; min-width:112px; }
+    .daily-sheet { min-width:760px; }
+    .daily-sheet tbody tr[data-row] td:first-child { box-shadow:inset -4px 0 0 var(--row-color); }
+    .daily-sheet .c-chk { width:56px; text-align:center; }
+    .daily-sheet .c-act { width:50px; text-align:center; }
+    .daily-sheet .c-title { min-width:230px; }
+    .daily-sheet tr.row-done .c-title input { text-decoration:line-through; color:var(--muted); }
+    .daily-sheet tr.new-row td { background:color-mix(in srgb,var(--gold-soft) 55%,transparent); }
+    .daily-sheet tr.new-row input::placeholder { color:var(--muted); }
+    .sheet .task-check { margin:auto; }
+    .sheet-hint { color:var(--muted); font-size:12px; margin:10px 4px 0; }
+    .week-sheet { min-width:980px; table-layout:fixed; }
+    .week-sheet .hour-col { width:70px; background:var(--surface); color:var(--muted); font-size:12px; font-weight:700; text-align:center; position:sticky; right:0; z-index:2; padding:0 6px; }
+    .week-sheet thead .hour-col { z-index:4; }
+    .week-sheet td.today, .week-sheet th.today { background:color-mix(in srgb,var(--gold-soft) 60%,transparent); }
+    .day-head { width:100%; border:0; background:transparent; cursor:pointer; color:inherit; font:inherit; display:grid; gap:1px; padding:2px 4px; border-radius:10px; transition:.18s; }
+    .day-head strong { color:var(--ink); font-size:13px; }
+    .day-head small { font-size:11px; }
+    .day-head:hover { background:var(--accent-soft); }
+    .week-sheet th.today .day-head strong { color:var(--gold); }
+    .cell-input { min-height:48px !important; font-size:12px !important; font-weight:600; }
+    .week-sheet td input.cell-input:not([data-wnew]) { background:color-mix(in srgb,var(--row-color) 14%,var(--card)); box-shadow:inset -3px 0 0 var(--row-color); }
+    .week-sheet td input.cell-input.is-done { text-decoration:line-through; opacity:.6; }
   </style>
 </head>
 
@@ -2657,34 +2692,46 @@
       `;
     }
 
+    function addHourStr(t, n = 1) {
+      const [h, m] = String(t || "09:00").split(":").map(Number);
+      const total = Math.min(23 * 60 + 59, (h || 0) * 60 + (m || 0) + n * 60);
+      return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+    }
+
+    const categoryOptions = selected => optionsMarkup(Object.entries(CATEGORY).map(([key, item]) => [key, item.label]), selected);
+
+    const courseOptions = selected =>
+      `<option value="">بدون درس</option>` +
+      db.courses.map(course => `<option value="${esc(course.id)}" ${course.id === selected ? "selected" : ""}>${esc(course.name)}</option>`).join("");
+
     function renderPlanner() {
       const date = selectedPlanDate;
       const activities = sortedActivities(date);
       const finished = activities.filter(item => item.done).length;
-      const hours = Array.from({ length: 18 }, (_, index) => index + 6);
+      const lastActivity = activities[activities.length - 1];
+      const newStart = lastActivity ? lastActivity.end : "09:00";
+      const newEnd = addHourStr(newStart);
 
-      const timeline = hours.map(hour => {
-        const key = `${String(hour).padStart(2, "0")}:`;
-        const inHour = activities.filter(item => String(item.start).startsWith(key));
-
-        return `
-          <div class="timeline-row">
-            <div class="timeline-hour">${fmtTime(`${String(hour).padStart(2, "0")}:00`)}</div>
-            <div class="timeline-content">
-              ${inHour.length ? inHour.map(renderActivity).join("") : `<div style="height:4px"></div>`}
-            </div>
-          </div>
-        `;
-      }).join("");
+      const rows = activities.map(activity => `
+        <tr class="${activity.done ? "row-done" : ""}" data-row="${esc(activity.id)}" style="--row-color:${activityColor(activity)}">
+          <td class="c-chk"><button class="task-check ${activity.done ? "checked" : ""}" data-action="toggle-activity" data-id="${esc(activity.id)}" aria-label="انجام شد">${activity.done ? icon("check", 13) : ""}</button></td>
+          <td><input type="time" data-cell="start" value="${esc(activity.start)}" aria-label="ساعت شروع"></td>
+          <td><input type="time" data-cell="end" value="${esc(activity.end)}" aria-label="ساعت پایان"></td>
+          <td class="c-title"><input type="text" data-cell="title" maxlength="100" value="${esc(activity.title)}" aria-label="عنوان"></td>
+          <td><select data-cell="category" aria-label="دسته">${categoryOptions(activity.category || "other")}</select></td>
+          <td><select data-cell="courseId" aria-label="درس">${courseOptions(activity.courseId || "")}</select></td>
+          <td class="c-act"><button class="small-icon-btn danger" data-action="delete-activity" data-id="${esc(activity.id)}" aria-label="حذف ردیف">${icon("trash", 15)}</button></td>
+        </tr>
+      `).join("");
 
       return `
         <div class="page-heading">
           <div>
             <h2>برنامه‌ی روزانه</h2>
-            <p>برای هر روز، زمان را به کارهایی اختصاص بده که واقعاً برایت مهم‌اند.</p>
+            <p>جدول این روز را مثل اکسل مستقیم ویرایش کن؛ هر خانه را بزن و تغییر بده.</p>
           </div>
           <div class="heading-actions">
-            <button class="btn btn-primary" data-action="add-activity">${icon("plus", 15)} فعالیت جدید</button>
+            <button class="btn btn-secondary" data-page="weekly">${icon("week", 15)} جدول هفتگی</button>
           </div>
         </div>
 
@@ -2694,18 +2741,9 @@
             <strong>${esc(fmtDate(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</strong>
             <button class="icon-btn" data-action="plan-shift" data-delta="-1" aria-label="روز قبل" style="transform:scaleX(-1)">${icon("chevron", 16)}</button>
           </div>
-
           <div class="date-input-wrap">
             <label for="plannerDate" class="panel-subtitle">تاریخ شمسی</label>
-            <input
-              id="plannerDate"
-              type="text"
-              inputmode="numeric"
-              dir="ltr"
-              placeholder="۱۴۰۵/۰۱/۱۵"
-              value="${esc(toJalaliInput(date))}"
-              aria-label="انتخاب تاریخ شمسی برنامه"
-            >
+            <input id="plannerDate" type="text" inputmode="numeric" dir="ltr" placeholder="۱۴۰۵/۰۱/۱۵" value="${esc(toJalaliInput(date))}" aria-label="انتخاب تاریخ شمسی برنامه">
             <button class="btn btn-secondary btn-small" data-action="plan-today">رفتن به امروز</button>
           </div>
         </div>
@@ -2716,7 +2754,26 @@
           <span class="summary-chip">${icon("clock", 14)} <strong>${new Intl.NumberFormat("fa-IR").format(studyMinutes(date))}</strong> دقیقه مطالعه ثبت‌شده</span>
         </div>
 
-        <section class="panel timeline">${timeline}</section>
+        <div class="sheet-wrap">
+          <table class="sheet daily-sheet">
+            <thead>
+              <tr><th class="c-chk">✓</th><th>شروع</th><th>پایان</th><th>عنوان فعالیت</th><th>دسته</th><th>درس</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${rows}
+              <tr class="new-row">
+                <td class="c-chk"><span style="color:var(--gold);font-size:18px">＋</span></td>
+                <td><input type="time" data-new="start" value="${esc(newStart)}"></td>
+                <td><input type="time" data-new="end" value="${esc(newEnd)}"></td>
+                <td class="c-title"><input type="text" data-new="title" maxlength="100" placeholder="ردیف جدید: عنوان را بنویس و Enter بزن" autocomplete="off"></td>
+                <td><select data-new="category">${categoryOptions("study")}</select></td>
+                <td><select data-new="courseId">${courseOptions("")}</select></td>
+                <td class="c-act"><button class="small-icon-btn" data-action="add-row" aria-label="افزودن ردیف">${icon("plus", 16)}</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheet-hint">تغییرات همان لحظه ذخیره می‌شوند. ردیف‌ها بر اساس ساعت شروع مرتب می‌شوند.</div>
       `;
     }
 
@@ -2724,34 +2781,36 @@
       const days = weekDates(weekOffset);
       const first = days[0];
       const last = days[6];
+      const today = todayISO();
+      const weekActs = db.activities.filter(item => item.date >= first && item.date <= last);
+      const minHour = Math.min(6, ...weekActs.map(item => parseInt(String(item.start).slice(0, 2), 10) || 6));
+      const hours = Array.from({ length: 24 - minHour }, (_, index) => index + minHour);
 
-      const daysHTML = days.map(date => {
-        const acts = sortedActivities(date);
+      const head = days.map(date => `
+        <th class="${date === today ? "today" : ""}">
+          <button type="button" class="day-head" data-action="open-day" data-date="${esc(date)}" title="باز کردن جدول این روز">
+            <strong>${esc(fmtDate(date, { weekday: "long" }))}</strong>
+            <small>${esc(fmtDate(date, { day: "numeric", month: "long" }))}</small>
+          </button>
+        </th>
+      `).join("");
 
-        return `
-          <article class="week-day ${date === todayISO() ? "today" : ""}">
-            <div class="week-day-head">
-              <div>
-                <strong>${esc(fmtDate(date, { weekday: "long" }))}</strong>
-                <small>${esc(fmtDate(date, { day: "numeric", month: "short" }))}</small>
-              </div>
-              <button class="small-icon-btn" data-action="add-activity-date" data-date="${esc(date)}" aria-label="افزودن فعالیت برای این روز">${icon("plus", 14)}</button>
-            </div>
+      const body = hours.map(hour => {
+        const hh = String(hour).padStart(2, "0");
 
-            ${acts.length
-              ? `
-                <div class="week-events">
-                  ${acts.map(activity => `
-                    <div class="week-event" style="--activity-color:${activityColor(activity)}">
-                      <strong>${esc(activity.title)}</strong>
-                      <small>${fmtTime(activity.start)} · ${esc(activity.category === "study" && activity.courseId ? courseName(activity.courseId) : (CATEGORY[activity.category]?.label || "فعالیت"))}</small>
-                    </div>
-                  `).join("")}
-                </div>
-              `
-              : `<div class="week-empty">هنوز فعالیتی ثبت نشده</div>`}
-          </article>
-        `;
+        const cells = days.map(date => {
+          const list = db.activities
+            .filter(item => item.date === date && String(item.start).startsWith(hh + ":"))
+            .sort((x, y) => String(x.start).localeCompare(String(y.start)));
+
+          const content = list.length
+            ? list.map(item => `<input class="cell-input ${item.done ? "is-done" : ""}" type="text" data-wcell data-id="${esc(item.id)}" value="${esc(item.title)}" title="${esc(item.start)}–${esc(item.end)}" maxlength="100" style="--row-color:${activityColor(item)}" autocomplete="off">`).join("")
+            : `<input class="cell-input" type="text" data-wnew data-date="${esc(date)}" data-hour="${hh}" maxlength="100" autocomplete="off" aria-label="افزودن فعالیت">`;
+
+          return `<td class="${date === today ? "today" : ""}">${content}</td>`;
+        }).join("");
+
+        return `<tr><th class="hour-col">${fmtTime(hh + ":00")}</th>${cells}</tr>`;
       }).join("");
 
       const weekTasks = db.tasks
@@ -2762,10 +2821,7 @@
         <div class="page-heading">
           <div>
             <h2>برنامه‌ی هفتگی</h2>
-            <p>نمایی آرام و یک‌جا از ریتم روزهای پیش رو.</p>
-          </div>
-          <div class="heading-actions">
-            <button class="btn btn-primary" data-action="add-activity">${icon("plus", 15)} فعالیت جدید</button>
+            <p>هر خانه را بزن و بنویس تا فعالیت همان ساعت ساخته شود. روی نام روز بزنی، جدول کامل همان روز باز می‌شود.</p>
           </div>
         </div>
 
@@ -2778,7 +2834,13 @@
           <button class="btn btn-secondary btn-small" data-action="week-current">این هفته</button>
         </div>
 
-        <div class="week-scroll"><div class="week-grid">${daysHTML}</div></div>
+        <div class="sheet-wrap">
+          <table class="sheet week-sheet">
+            <thead><tr><th class="hour-col">ساعت</th>${head}</tr></thead>
+            <tbody>${body}</tbody>
+          </table>
+        </div>
+        <div class="sheet-hint">برای حذف یک فعالیت، متن خانه‌اش را پاک کن. برای تغییر ساعت پایان، دسته یا درس، روی نام روز بزن.</div>
 
         <section class="panel panel-pad week-tasks">
           <div class="panel-header">
@@ -2794,6 +2856,113 @@
         </section>
       `;
     }
+
+    function addRowFromInputs(row) {
+      if (!row) return;
+      const get = name => row.querySelector(`[data-new="${name}"]`)?.value || "";
+      const title = safeText(get("title"));
+      const start = get("start");
+      const end = get("end");
+
+      if (!title) { row.querySelector('[data-new="title"]')?.focus(); return; }
+
+      if (!start || !end || start >= end) {
+        toast("ساعت پایان باید بعد از ساعت شروع باشد.", "error");
+        return;
+      }
+
+      upsert("activities", {
+        id: uid(), date: selectedPlanDate, start, end, title,
+        category: get("category") || "study", courseId: get("courseId") || "",
+        done: false, isSample: false
+      });
+
+      save();
+      render();
+      $('[data-new="title"]')?.focus();
+    }
+
+    document.addEventListener("change", event => {
+      const t = event.target;
+
+      if (t.dataset.cell) {
+        const row = t.closest("[data-row]");
+        const activity = db.activities.find(item => item.id === row?.dataset.row);
+        if (!activity) return;
+        const field = t.dataset.cell;
+
+        if (field === "title") {
+          const value = safeText(t.value);
+          if (!value) { t.value = activity.title; toast("عنوان نمی‌تواند خالی باشد.", "error"); return; }
+          activity.title = value;
+        } else if (field === "start" || field === "end") {
+          const newStart = field === "start" ? t.value : activity.start;
+          const newEnd = field === "end" ? t.value : activity.end;
+          if (!newStart || !newEnd || newStart >= newEnd) {
+            toast("ساعت پایان باید بعد از ساعت شروع باشد.", "error");
+            render();
+            return;
+          }
+          activity[field] = t.value;
+          save();
+          render();
+          return;
+        } else {
+          activity[field] = t.value;
+        }
+
+        save();
+        row.style.setProperty("--row-color", activityColor(activity));
+        return;
+      }
+
+      if ("wcell" in t.dataset) {
+        const activity = db.activities.find(item => item.id === t.dataset.id);
+        if (!activity) return;
+        const value = safeText(t.value);
+
+        if (!value) {
+          db.activities = db.activities.filter(item => item.id !== activity.id);
+          save();
+          render();
+          toast("فعالیت حذف شد.");
+          return;
+        }
+
+        activity.title = value;
+        save();
+        return;
+      }
+
+      if ("wnew" in t.dataset) {
+        const value = safeText(t.value);
+        if (!value) return;
+        const hour = Number(t.dataset.hour);
+        const pad = n => String(n).padStart(2, "0");
+
+        upsert("activities", {
+          id: uid(), date: t.dataset.date, start: `${pad(hour)}:00`,
+          end: hour >= 23 ? "23:59" : `${pad(hour + 1)}:00`,
+          title: value, category: "study", courseId: "", done: false, isSample: false
+        });
+
+        save();
+        render();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      const t = event.target;
+
+      if (t.dataset?.new) {
+        event.preventDefault();
+        addRowFromInputs(t.closest("tr"));
+      } else if (t.dataset && (t.dataset.cell === "title" || "wcell" in t.dataset || "wnew" in t.dataset)) {
+        event.preventDefault();
+        t.blur();
+      }
+    });
 
     function renderCourses() {
       const items = db.courses;
@@ -4141,6 +4310,15 @@
 
         case "logout":
           cloudSignOut();
+          break;
+
+        case "open-day":
+          selectedPlanDate = element.dataset.date;
+          setPage("planner");
+          break;
+
+        case "add-row":
+          addRowFromInputs(element.closest("tr"));
           break;
 
         case "close-menu":
