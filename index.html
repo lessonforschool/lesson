@@ -2610,7 +2610,32 @@
       return "شب بخیر";
     }
 
+    // پیدا کردن درس با اسم تایپ‌شده؛ اگر نبود، درس جدید ساخته می‌شود
+    function courseIdFromName(name) {
+      const typed = safeText(name).trim();
+      if (!typed) return "";
+      const key = typed.toLocaleLowerCase("fa");
+      let course = db.courses.find(c => c.name.trim().toLocaleLowerCase("fa") === key);
+      if (!course) {
+        const colors = ["#76a38b", "#9175d7", "#cf8798", "#c69c54", "#6f9ab6", "#b98bc7"];
+        course = { id: uid(), name: typed, color: colors[db.courses.length % colors.length], difficulty: "medium", note: "", isSample: false };
+        db.courses.push(course);
+      }
+      return course.id;
+    }
+
+    function syncCourseList() {
+      let dl = document.getElementById("courseNameList");
+      if (!dl) {
+        dl = document.createElement("datalist");
+        dl.id = "courseNameList";
+        document.body.appendChild(dl);
+      }
+      dl.innerHTML = db.courses.map(c => `<option value="${esc(c.name)}"></option>`).join("");
+    }
+
     function render() {
+      syncCourseList();
       document.documentElement.dataset.theme = db.settings.theme === "dark" ? "dark" : "light";
 
       const title = pageNames[currentPage] || pageNames.dashboard;
@@ -3327,7 +3352,7 @@
             <input type="time" data-cell="end" value="${esc(activity.end)}" aria-label="ساعت پایان">
             <input class="slot-title" type="text" data-cell="title" maxlength="100" value="${esc(activity.title)}" aria-label="عنوان">
             <select data-cell="category" aria-label="دسته">${categoryOptions(activity.category || "other")}</select>
-            <select data-cell="courseId" aria-label="درس">${courseOptions(activity.courseId || "")}</select>
+            <input type="text" data-cell="courseName" list="courseNameList" maxlength="60" autocomplete="off" placeholder="درس" value="${esc(getCourse(activity.courseId)?.name || "")}" aria-label="درس">
             <button class="small-icon-btn danger" data-action="delete-activity" data-id="${esc(activity.id)}" aria-label="حذف">${icon("trash", 15)}</button>
           </div>
         `).join("");
@@ -3507,6 +3532,10 @@
           save();
           render();
           return;
+        } else if (field === "courseName") {
+          const before = db.courses.length;
+          activity.courseId = courseIdFromName(t.value);
+          if (db.courses.length !== before) { syncCourseList(); }
         } else {
           activity[field] = t.value;
         }
@@ -4162,10 +4191,7 @@
 
             <div class="field">
               <label>درس</label>
-              <select name="courseId">
-                <option value="">بدون درس</option>
-                ${db.courses.map(course => `<option value="${esc(course.id)}" ${task?.courseId === course.id ? "selected" : ""}>${esc(course.name)}</option>`).join("")}
-              </select>
+              <input name="courseName" list="courseNameList" maxlength="60" autocomplete="off" placeholder="اسم درس را بنویس یا از لیست انتخاب کن" value="${esc(task ? (getCourse(task.courseId)?.name || "") : "")}">
             </div>
 
             <div class="field">
@@ -4209,10 +4235,7 @@
           <div class="form-grid">
             <div class="field">
               <label>درس امتحان</label>
-              <input name="courseName" list="examCourseList" maxlength="60" autocomplete="off" required placeholder="اسم درس را بنویس یا از لیست انتخاب کن" value="${esc(exam ? (getCourse(exam.courseId)?.name || "") : "")}">
-              <datalist id="examCourseList">
-                ${db.courses.map(course => `<option value="${esc(course.name)}"></option>`).join("")}
-              </datalist>
+              <input name="courseName" list="courseNameList" maxlength="60" autocomplete="off" required placeholder="اسم درس را بنویس یا از لیست انتخاب کن" value="${esc(exam ? (getCourse(exam.courseId)?.name || "") : "")}">
             </div>
 
             <div class="field">
@@ -4278,10 +4301,7 @@
 
             <div class="field full">
               <label>درس مرتبط (اختیاری)</label>
-              <select name="courseId">
-                <option value="">بدون درس</option>
-                ${db.courses.map(course => `<option value="${esc(course.id)}" ${activity?.courseId === course.id ? "selected" : ""}>${esc(course.name)}</option>`).join("")}
-              </select>
+              <input name="courseName" list="courseNameList" maxlength="60" autocomplete="off" placeholder="اسم درس را بنویس یا از لیست انتخاب کن" value="${esc(activity ? (getCourse(activity.courseId)?.name || "") : "")}">
             </div>
           </div>
 
@@ -4515,7 +4535,7 @@
         item = {
           id: oldId || uid(),
           title: safeText(values.title),
-          courseId: values.courseId || "",
+          courseId: courseIdFromName(values.courseName),
           description: safeText(values.description),
           due: values.due,
           priority: values.priority || "medium",
@@ -4531,23 +4551,11 @@
           return;
         }
 
-        let course = db.courses.find(c => c.name.trim().toLocaleLowerCase("fa") === typedName.toLocaleLowerCase("fa"));
-        if (!course) {
-          const colors = ["#76a38b", "#9175d7", "#cf8798", "#c69c54", "#6f9ab6", "#b98bc7"];
-          course = {
-            id: uid(),
-            name: typedName,
-            color: colors[db.courses.length % colors.length],
-            difficulty: "medium",
-            note: "",
-            isSample: false
-          };
-          db.courses.push(course);
-        }
+        const examCourseId = courseIdFromName(typedName);
 
         item = {
           id: oldId || uid(),
-          courseId: course.id,
+          courseId: examCourseId,
           date: values.date,
           chapters: safeText(values.chapters),
           notes: safeText(values.notes),
@@ -4569,7 +4577,7 @@
           end: values.end,
           title: safeText(values.title),
           category: values.category || "other",
-          courseId: values.courseId || "",
+          courseId: courseIdFromName(values.courseName),
           done: old?.done || false,
           isSample: keepSample
         };
